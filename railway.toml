@@ -1,0 +1,27 @@
+# railway.toml — place at the ROOT of the repository (alongside BackgroundJobs/)
+# Railway reads this to know how to build and deploy.
+
+[build]
+builder         = "dockerfile"
+dockerfilePath  = "BackgroundJobs/Dockerfile"
+dockerContext   = "BackgroundJobs"
+
+[deploy]
+healthcheckPath         = "/health"
+healthcheckTimeout      = 120
+restartPolicyType       = "on_failure"
+restartPolicyMaxRetries = 5
+
+# ── Environment variables to set in Railway Dashboard ──────────────────────
+# Go to: Railway Project → Service → Variables → Add
+#
+# REQUIRED:
+#   CAREERPANDA_DB_CONNECTION   = postgresql://user:pass@host:port/dbname
+#   Crypto__Key                 = your-32-char-jwt-secret-key-here
+#
+# OPTIONAL (override appsettings.json values):
+#   JobApiSettings__JSearchApiKey     = your-rapidapi-key
+#   JobApiSettings__UsaJobsAuthKey    = your-usajobs-key
+#   JobApiSettings__MuseApiKey        = your-muse-key
+#   Redis__Enabled                    = false
+#   Logging__LogLevel__Default        = Warning

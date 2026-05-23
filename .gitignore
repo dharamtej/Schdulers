@@ -1,0 +1,29 @@
+# .NET
+**/obj/
+**/bin/
+*.user
+.vs/
+*.suo
+*.vsidx
+*.dtbcache.v2
+
+# Secrets — NEVER commit these
+**/appsettings.Development.json
+**/user-secrets.json
+**/.claude/
+
+# Node / React
+node_modules/
+dist/
+.next/
+build/
+*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.swp
+*.swo
